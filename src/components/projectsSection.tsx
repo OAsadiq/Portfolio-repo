@@ -9,6 +9,7 @@ type Project = {
   linkLabel: string;
   image?: string;
   caseStudy?: string;
+  code?: string;
 };
 
 const projects: Project[] = [
@@ -21,6 +22,16 @@ const projects: Project[] = [
     link: "https://porfilr.com/",
     linkLabel: "Visit site",
     image: "/assets/projects/porfilr.jpg",
+  },
+  {
+    title: "Hardline",
+    description:
+      "Website security scanner that grades any site A–F on TLS, security headers, cookies and email DNS, with plain-English fixes. Hardened against SSRF. I used it to take three live sites from C to A.",
+    technologies: ["React", "TypeScript", "Node.js", "Network security", "Vercel"],
+    link: "https://hardline-ashy.vercel.app/",
+    linkLabel: "Try it",
+    image: "/assets/projects/hardline.jpg",
+    code: "https://github.com/OAsadiq/hardline",
   },
   {
     title: "Cedar Blue Accountants",
@@ -56,14 +67,6 @@ const projects: Project[] = [
     link: "https://jakore.vercel.app/",
     linkLabel: "Visit site",
     image: "/assets/projects/jakore.jpg",
-  },
-  {
-    title: "Store Inventory System",
-    description:
-      "Desktop inventory and sales system built for Newland Polytechnic, with invoicing, discounts and real-time stock updates.",
-    technologies: ["Python", "Tkinter", "SQLite"],
-    link: "https://github.com/OAsadiq/store-inventory-system/",
-    linkLabel: "View code",
   },
 ];
 
@@ -130,6 +133,16 @@ const ProjectsSection = () => {
                     </li>
                   ))}
                 </ul>
+                {project.code && (
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-2 flex items-center justify-center border border-[#D8C4B6] px-4 py-2 rounded text-[#D8C4B6] text-sm font-semibold hover:bg-[#3E5879] transition w-full"
+                  >
+                    View code
+                  </a>
+                )}
                 {project.caseStudy && (
                   <Link
                     to={project.caseStudy}
